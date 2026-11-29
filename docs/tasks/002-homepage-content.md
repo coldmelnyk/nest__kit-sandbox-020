@@ -4,7 +4,7 @@
 - **Ветка:** `feature/homepage-content`
 - **Источник:** [макет главной в Figma, `homepage` (4843:868)](https://www.figma.com/design/wrhZfPrzyowDls5NbHpHQ6/Microwar--Copy---Copy-?node-id=4843-868). `docs/requirements/` в проекте нет — требованиями служат макет и ответы владельца
 - **Оценка:** 1 день
-- **Внешние зависимости:** нет; решения владельца получены (Р-1 – Р-4)
+- **Внешние зависимости:** нет; решения владельца получены (Р-1 – Р-5)
 
 ## Зачем
 
@@ -18,7 +18,7 @@
 - Ссылка на страницу и на файл — адрес `https://…` или путь от корня сайта `/…`. Другие схемы (`javascript:`, `http:`, `data:`) и `//host` отклоняются.
 - Иконки преимуществ — фиксированный список: `target`, `cube`, `shield`, `stack`, `tryzub`, `armed_forces_cross`, `ai`, `compass`.
 - Повтор `POST` с теми же `id`, языком и блоками возвращает созданную запись; любое другое занятое `id` или язык — 409.
-- `PATCH` без блоков ничего не меняет, включая `updatedAt`. Присланный блок заменяется целиком. При одновременных правках одного блока побеждает последняя.
+- Присланный в `PATCH` блок заменяется целиком. При одновременных правках одного блока побеждает последняя.
 - Сид `homepage.demo_content` заполняет `en` текстами макета и `uk` черновым переводом; ссылки на файлы выдуманы.
 - CORS: адрес в `CORS_ALLOWED_ORIGINS` — origin ровно в том виде, в каком его шлёт браузер: `http` или `https`, строчными буквами, без пути, косой черты в конце, `*` и порта по умолчанию; с другим значением приложение не стартует. Переменная необязательна: пустая — из браузера с другого адреса не пускают никого. Разрешены заголовки запроса `Content-Type`, `X-Admin-Key`, `X-Request-Id`; сайту виден заголовок ответа `X-Request-Id`. Cookie не разрешены.
 
@@ -38,9 +38,9 @@
 | --- | --- | --- | --- |
 | `GET /homepage-contents/:locale` | открыт | 200, контент | 400 `VALIDATION_FAILED`, 404 `HOMEPAGE_CONTENT_NOT_FOUND` |
 | `POST /homepage-contents` | ключ | 201, контент | 400, 401 `UNAUTHORIZED`, 409 `HOMEPAGE_CONTENT_ALREADY_EXISTS` |
-| `PATCH /homepage-contents/:locale` | ключ | 200, контент | 400, 401, 404 |
+| `PATCH /homepage-contents/:locale` | ключ | 200, контент | 400 `VALIDATION_FAILED` или `HOMEPAGE_CONTENT_NO_BLOCKS`, 401, 404 |
 
-Тело `POST` — `id` (UUID от клиента), `locale` и все пять блоков. Тело `PATCH` — любые из блоков. Ответ — `id`, `locale`, блоки, `createdAt`, `updatedAt`.
+Тело `POST` — `id` (UUID от клиента), `locale` и все пять блоков; незнакомые поля отбрасываются. Тело `PATCH` — хотя бы один из блоков; незнакомое имя блока или поля внутри блока — 400, ничего не сохраняется (Р-5). Ответ — `id`, `locale`, блоки, `createdAt`, `updatedAt`.
 
 | Блок | Поля | Что в макете |
 | --- | --- | --- |
@@ -60,7 +60,9 @@
 - [x] запись без верного ключа отклоняется и ничего не пишет — тесты: `homepage contents › refuses to create without the admin key`, `homepage contents › refuses to update without the admin key`
 - [x] приложение не стартует без ключа или с коротким ключом — тест: `environment schema › refuses a missing or short admin key`
 - [x] повтор создания не даёт дубля, занятый язык или id — 409 — тесты: `homepage contents › answers a repeated create with the saved content`, `homepage contents › refuses a taken locale or id`
-- [x] `PATCH` меняет только присланные блоки — тесты: `homepage contents › replaces only the sent blocks`, `homepage contents › changes nothing on an update without blocks`
+- [x] `PATCH` меняет только присланные блоки — тест: `homepage contents › replaces only the sent blocks`
+- [x] `PATCH` с незнакомым именем отклоняется и ничего не пишет — тест: `homepage contents › refuses an update with an unknown name and saves nothing`
+- [x] `PATCH` без блоков отклоняется — тест: `homepage contents › refuses an update without blocks`
 - [x] одновременные правки разных блоков не теряются — тест: `homepage contents › keeps both blocks of two overlapped updates`
 - [x] неверные данные отклоняются с 400 — тесты: `homepage contents › rejects invalid content`, `homepage contents › rejects an invalid update and changes nothing`, `homepage contents › rejects an unknown locale in the path`
 - [x] неизвестные поля не сохраняются — тест: `homepage contents › stores no unknown fields`
@@ -81,7 +83,9 @@
 - Удаление контента, история изменений, черновики.
 ## Итог
 
-Сделано по плану, решения — Р-1 – Р-4. CORS добавлен в эту задачу по просьбе владельца после первой версии. Запись из браузера была условием пересмотра Р-1: владелец оставил один ключ (Р-4).
+Сделано по плану, решения — Р-1 – Р-5. CORS добавлен в эту задачу по просьбе владельца после первой версии. Запись из браузера была условием пересмотра Р-1: владелец оставил один ключ (Р-4).
+
+После открытия PR владелец попросил исправить `PATCH`: без известных блоков он отвечал 200 и ничего не менял. Теперь незнакомые поля и пустой запрос отклоняются (Р-5).
 
 Сверх плана:
 

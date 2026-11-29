@@ -246,11 +246,62 @@ describe('homepage contents', () => {
 		expect(responseBody<HomepageContent.Card>(response)).toEqual(expected);
 	});
 
-	it('changes nothing on an update without blocks', async () => {
+	it('refuses an update with an unknown name and saves nothing', async () => {
 		await create(valid).expect(201);
 		now = UPDATED_AT;
+		const hero = { ...valid.hero, title: 'Changed' };
+		const button = { ...valid.combat.button, extra: 'x' };
+		const unknown: [string, object][] = [
+			['abuot', { abuot: valid.about }],
+			['abuot', { hero, abuot: valid.about }],
+			['id', { hero, id: OTHER_ID }],
+			['locale', { hero, locale: 'uk' }],
+			['hero.extra', { hero: { ...hero, extra: 'x' } }],
+			['products.0.extra', { products: [{ ...product, extra: 'x' }] }],
+			['combat.button.extra', { combat: { ...valid.combat, button } }],
+		];
 
-		const response = await update('en', {}).expect(200);
+		for (const [path, blocks] of unknown) {
+			const response = await update('en', blocks);
+			const body = responseBody<Failure>(response);
+			const name = path.split('.').at(-1);
+			expect([path, response.status, body.code]).toEqual([
+				path,
+				400,
+				'VALIDATION_FAILED',
+			]);
+			expect(JSON.stringify(body.details)).toContain(
+				`property ${name} should not exist`,
+			);
+		}
+		const response = await read('en').expect(200);
+		expect(responseBody<HomepageContent.Card>(response)).toEqual(saved);
+	});
+
+	it('refuses an update without blocks', async () => {
+		await create(valid).expect(201);
+		now = UPDATED_AT;
+		const patch = (): request.Test =>
+			request(t.app.getHttpServer())
+				.patch(`${PATH}/en`)
+				.set('X-Admin-Key', adminKey());
+		const empty = [
+			await update('en', {}),
+			await patch(),
+			await patch()
+				.set('Content-Type', 'text/plain')
+				.send(JSON.stringify({ hero: valid.hero })),
+		];
+
+		for (const response of empty) {
+			expect([
+				response.status,
+				responseBody<Failure>(response).code,
+			]).toEqual([400, 'HOMEPAGE_CONTENT_NO_BLOCKS']);
+		}
+		const list = await update('en', [{ hero: valid.hero }]).expect(400);
+		expect(responseBody<Failure>(list).code).toBe('VALIDATION_FAILED');
+		const response = await read('en').expect(200);
 		expect(responseBody<HomepageContent.Card>(response)).toEqual(saved);
 	});
 
@@ -295,12 +346,10 @@ describe('homepage contents', () => {
 		expect(responseBody<Failure>(missing).code).toBe(
 			'HOMEPAGE_CONTENT_NOT_FOUND',
 		);
-		for (const blocks of [{}, { hero: valid.hero }]) {
-			const response = await update('uk', blocks).expect(404);
-			expect(responseBody<Failure>(response).code).toBe(
-				'HOMEPAGE_CONTENT_NOT_FOUND',
-			);
-		}
+		const response = await update('uk', { hero: valid.hero }).expect(404);
+		expect(responseBody<Failure>(response).code).toBe(
+			'HOMEPAGE_CONTENT_NOT_FOUND',
+		);
 	});
 
 	it('rejects an unknown locale in the path', async () => {

@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import {
 	ApiBadRequestResponse,
+	ApiBody,
 	ApiConflictResponse,
 	ApiCreatedResponse,
 	ApiNotFoundResponse,
@@ -14,6 +15,7 @@ import { ADMIN_KEY_SCHEME } from '../../../shared/http/admin-key.guard.ts';
 import { ErrorResponse } from '../../../shared/http/error-response.ts';
 import { Public } from '../../../shared/http/public.ts';
 import { HomepageContentService } from '../application/services/homepage-content.service.ts';
+import { StrictBody } from './decorators/strict-body.decorator.ts';
 import { HomepageContent } from './dto/homepage-content.dto.ts';
 import {
 	toHomepageBlocks,
@@ -60,13 +62,14 @@ export class HomepageContentsController {
 	@Patch(':locale')
 	@ApiSecurity(ADMIN_KEY_SCHEME)
 	@ApiOperation({ summary: 'Replace blocks of the homepage content' })
+	@ApiBody({ type: HomepageContent.UpdateRequest })
 	@ApiOkResponse({ type: HomepageContent.Card })
 	@ApiBadRequestResponse({ type: ErrorResponse })
 	@ApiUnauthorizedResponse({ type: ErrorResponse })
 	@ApiNotFoundResponse({ type: ErrorResponse })
 	async update(
 		@Param() { locale }: HomepageContent.LocaleParams,
-		@Body() request: HomepageContent.UpdateRequest,
+		@StrictBody() request: HomepageContent.UpdateRequest,
 	): Promise<HomepageContent.Card> {
 		return toHomepageContentCard(
 			await this._contents.update(locale, toHomepageBlocksPatch(request)),

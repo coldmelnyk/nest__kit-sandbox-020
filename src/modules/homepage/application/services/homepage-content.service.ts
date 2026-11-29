@@ -69,7 +69,10 @@ export class HomepageContentService {
 		blocks: Partial<HomepageBlocks>,
 	): Promise<HomepageContentCard> {
 		if (Object.keys(blocks).length === 0) {
-			return this.read(locale);
+			throw new HomepageError(
+				'HOMEPAGE_CONTENT_NO_BLOCKS',
+				'An update needs at least one block',
+			);
 		}
 		const updated = await this._transactions.run(async (tx) => {
 			const isSaved = await this._contents.replaceBlocks(
