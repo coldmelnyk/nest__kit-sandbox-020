@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
+import { readEnvFiles } from './env-files.ts';
 import { EnvironmentVariables } from './env.schema.ts';
 
 const readEnvironment = (
@@ -18,5 +19,8 @@ const readEnvironment = (
 
 @Injectable()
 export class ConfigService {
-	readonly values: EnvironmentVariables = readEnvironment(process.env);
+	readonly values: EnvironmentVariables = readEnvironment({
+		...readEnvFiles(process.env['NODE_ENV'], process.cwd()),
+		...process.env,
+	});
 }
