@@ -1,8 +1,16 @@
+import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { SwaggerModule } from '@nestjs/swagger';
+import { AppModule } from './app/app.module.ts';
+import { buildOpenApi } from './app/openapi.ts';
+import { ConfigService } from './shared/configs/config.service.ts';
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
-}
-bootstrap();
+const bootstrap = async (): Promise<void> => {
+	const app = await NestFactory.create(AppModule);
+	SwaggerModule.setup('docs', app, buildOpenApi(app));
+	const { PORT } = app.get(ConfigService).values;
+	await app.listen(PORT);
+	console.info(JSON.stringify({ event: 'app.started', port: PORT }));
+};
+
+void bootstrap();

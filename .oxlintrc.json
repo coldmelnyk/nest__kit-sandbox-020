@@ -1,0 +1,306 @@
+{
+  "jsPlugins": [
+    "./.claude/kit/oxlint-plugin.mjs"
+  ],
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import"
+  ],
+  "options": {
+    "typeAware": true
+  },
+  "ignorePatterns": [
+    ".claude/**",
+    "dist/**",
+    "src/generated/**"
+  ],
+  "rules": {
+    "import/no-cycle": "error",
+    "func-style": [
+      "error",
+      "expression"
+    ],
+    "prefer-arrow-callback": "error",
+    "typescript/explicit-module-boundary-types": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/strict-boolean-expressions": [
+      "error",
+      {
+        "allowString": false,
+        "allowNumber": false,
+        "allowNullableObject": false
+      }
+    ],
+    "typescript/no-floating-promises": "error",
+    "typescript/consistent-type-definitions": [
+      "error",
+      "type"
+    ],
+    "import/no-default-export": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-expect-error": true,
+        "ts-ignore": true,
+        "ts-nocheck": true
+      }
+    ],
+    "no-warning-comments": [
+      "error",
+      {
+        "terms": [
+          "todo",
+          "fixme",
+          "eslint-disable",
+          "oxlint-disable"
+        ],
+        "location": "start"
+      }
+    ],
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ],
+    "kit/boundaries": [
+      "error",
+      {
+        "frameworks": [
+          "@nestjs/*",
+          "@prisma/*",
+          "prisma",
+          "typeorm",
+          "@mikro-orm/*",
+          "sequelize",
+          "mongoose",
+          "drizzle-orm",
+          "knex",
+          "kysely"
+        ]
+      }
+    ],
+    "kit/bans": [
+      "error",
+      {
+        "id": "clock",
+        "message": "текущее время — только через Clock (src/shared/clock); разбор даты из значения разрешён (roles.md)",
+        "files": [
+          "src/**"
+        ],
+        "allow": [
+          "src/shared/clock/**"
+        ],
+        "forbid": [
+          {
+            "call": "Date.now"
+          },
+          {
+            "new": "Date",
+            "args": 0
+          }
+        ]
+      },
+      {
+        "id": "ids",
+        "message": "новые id — только через Ids (src/shared/ids) (roles.md)",
+        "files": [
+          "src/**"
+        ],
+        "allow": [
+          "src/shared/ids/**"
+        ],
+        "forbid": [
+          {
+            "call": "randomUUID"
+          },
+          {
+            "import": "uuid"
+          },
+          {
+            "import": "nanoid"
+          }
+        ]
+      },
+      {
+        "id": "random",
+        "message": "случайное значение — через внешний порт модуля, реализация в infrastructure/ (roles.md)",
+        "files": [
+          "src/**"
+        ],
+        "allow": [
+          "src/*/*/infrastructure/**"
+        ],
+        "forbid": [
+          {
+            "call": "Math.random"
+          }
+        ]
+      },
+      {
+        "id": "random-bytes",
+        "message": "генератор случайных байт — только в реализации порта в infrastructure/ (roles.md)",
+        "files": [
+          "src/*/*/domain/**",
+          "src/*/*/application/**"
+        ],
+        "forbid": [
+          {
+            "call": "randomBytes"
+          },
+          {
+            "call": "randomInt"
+          },
+          {
+            "call": "getRandomValues"
+          }
+        ]
+      },
+      {
+        "id": "event-log",
+        "message": "журнал — только через EventLogger (src/shared/logging); библиотека журнала — в его реализации и точках входа (logging.md)",
+        "files": [
+          "src/**"
+        ],
+        "allow": [
+          "src/shared/logging/**",
+          "src/main.ts",
+          "src/seed.ts"
+        ],
+        "forbid": [
+          {
+            "global": "console"
+          },
+          {
+            "import": "@nestjs/common",
+            "names": [
+              "Logger",
+              "ConsoleLogger"
+            ]
+          },
+          {
+            "import": "pino"
+          },
+          {
+            "import": "nestjs-pino"
+          }
+        ]
+      },
+      {
+        "id": "config",
+        "message": "переменные окружения — только через ConfigService (src/shared/configs) (config.md)",
+        "files": [
+          "src/**"
+        ],
+        "allow": [
+          "src/shared/configs/**"
+        ],
+        "forbid": [
+          {
+            "member": "process.env"
+          }
+        ]
+      },
+      {
+        "id": "http-exceptions",
+        "message": "application/ и infrastructure/ бросают доменные ошибки, статус назначает таблица в presentation/ (errors.md)",
+        "files": [
+          "src/*/*/application/**",
+          "src/*/*/infrastructure/**"
+        ],
+        "forbid": [
+          {
+            "import": "@nestjs/common",
+            "namePattern": "Exception$"
+          }
+        ]
+      },
+      {
+        "id": "response-body",
+        "message": "тело ответа в e2e — только через responseBody (test/utils) (testing.md)",
+        "files": [
+          "test/e2e/**"
+        ],
+        "forbid": [
+          {
+            "property": "body"
+          }
+        ]
+      },
+      {
+        "id": "enum",
+        "message": "enum TypeScript не используется: значения из базы — enum схемы и union в domain/, остальное — массив as const и union из него (code-style.md)",
+        "files": [
+          "src/**",
+          "test/**"
+        ],
+        "forbid": [
+          {
+            "node": "TSEnumDeclaration"
+          }
+        ]
+      },
+      {
+        "id": "transactions",
+        "message": "граница транзакции — только через Transactions (src/shared/db) (transactions.md)",
+        "files": [
+          "src/**"
+        ],
+        "allow": [
+          "src/shared/db/**"
+        ],
+        "forbid": [
+          {
+            "property": "$transaction"
+          }
+        ]
+      },
+      {
+        "id": "db",
+        "message": "клиент базы — только DbService (src/shared/db) (persistence.md)",
+        "files": [
+          "src/**"
+        ],
+        "allow": [
+          "src/shared/db/**"
+        ],
+        "forbid": [
+          {
+            "new": "PrismaClient"
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.log-events.ts"
+      ],
+      "rules": {
+        "typescript/consistent-type-definitions": "off"
+      }
+    },
+    {
+      "files": [
+        "*.config.*",
+        "**/*.config.*",
+        "test/**/*setup*.ts"
+      ],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": [
+        "test/**"
+      ],
+      "rules": {
+        "no-console": "error"
+      }
+    }
+  ]
+}

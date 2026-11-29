@@ -1,0 +1,14 @@
+{
+  "entry": [
+    "src/main.ts",
+    "src/seed.ts"
+  ],
+  "ignore": [
+    ".claude/**",
+    "src/generated/**"
+  ],
+  "ignoreDependencies": [
+    "oxc-parser",
+    "@prisma/client"
+  ]
+}

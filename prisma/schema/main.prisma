@@ -1,0 +1,11 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+// The first module adds schemas = ["<module>"] here together with prisma/schema/<module>.prisma (schema.md).
+datasource db {
+  provider = "postgresql"
+}

@@ -1,0 +1,59 @@
+# CI of the project: the commands of "Готово, когда" in AGENTS.md (claude-kit, Р-18).
+# Written once by claude-kit and owned by the project: change it here. Checks of kit itself, node .claude/kit/checks.mjs
+# included, are in kit-checks.yml.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx knip
+      - run: npm audit --omit=dev --audit-level=high
+
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: e2e
+      DATABASE_URL: postgresql://app:app@localhost:5432/app_e2e
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: services from compose.yaml
+        run: docker compose up --detach --wait
+      - run: npm run test:e2e

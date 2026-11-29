@@ -1,0 +1,22 @@
+# Releases of the project (claude-kit, Р-18): on every push release-please keeps a release PR up to date —
+# the next version and CHANGELOG.md from Conventional Commits. Merging it tags vX.Y.Z and publishes the release.
+# Written once by claude-kit and owned by the project. The repository must allow GitHub Actions to create pull
+# requests: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+name: release-please
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          target-branch: dev

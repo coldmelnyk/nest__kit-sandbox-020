@@ -1,0 +1,890 @@
+{
+  "kit": "0.1.0",
+  "packages": [
+    {
+      "path": ".",
+      "stack": "nestjs",
+      "addons": [
+        "prisma-postgres",
+        "docker-compose",
+        "ci-github"
+      ],
+      "answers": {
+        "branching": "main-dev",
+        "comments": "why-only",
+        "devEnv": "dev",
+        "hasUsers": false,
+        "owner": "Yevhenii Melnyk",
+        "projectName": "kit-sandbox-020",
+        "requirementsLink": "docs/requirements/"
+      },
+      "roles": {
+        "cleanDatabase": {
+          "name": "cleanDatabase",
+          "path": "test/utils"
+        },
+        "clock": {
+          "name": "Clock",
+          "path": "src/shared/clock"
+        },
+        "config": {
+          "name": "ConfigService",
+          "path": "src/shared/configs"
+        },
+        "db": {
+          "name": "DbService",
+          "path": "src/shared/db"
+        },
+        "errorResponse": {
+          "name": "ErrorResponse",
+          "path": "src/shared/http"
+        },
+        "eventLog": {
+          "name": "EventLogger",
+          "path": "src/shared/logging"
+        },
+        "factory": {
+          "name": "defineFactory",
+          "path": "test/factories"
+        },
+        "holdLock": {
+          "name": "holdLock",
+          "path": "test/utils"
+        },
+        "ids": {
+          "name": "Ids",
+          "path": "src/shared/ids"
+        },
+        "listQuery": {
+          "name": "ListQuery",
+          "path": "src/shared/http"
+        },
+        "overlap": {
+          "name": "runOverlapped",
+          "path": "test/utils"
+        },
+        "probeApp": {
+          "name": "createProbeApp",
+          "path": "test/utils"
+        },
+        "publicMark": {
+          "name": "@Public()",
+          "path": "src/shared/http"
+        },
+        "queryPlan": {
+          "name": "planOf",
+          "path": "test/utils"
+        },
+        "responseBody": {
+          "name": "responseBody",
+          "path": "test/utils"
+        },
+        "seedBase": {
+          "name": "DevSeed",
+          "path": "src/shared/seeding"
+        },
+        "testApp": {
+          "name": "useTestApp",
+          "path": "test/utils"
+        },
+        "transactions": {
+          "name": "Transactions",
+          "path": "src/shared/db"
+        },
+        "txType": {
+          "name": "Tx",
+          "path": "src/shared/db"
+        },
+        "uniqueViolation": {
+          "name": "isUniqueViolation",
+          "path": "src/shared/db"
+        },
+        "waitFor": {
+          "name": "waitFor",
+          "path": "test/utils"
+        }
+      },
+      "docsCheck": {
+        "mode": "block",
+        "docs": [
+          "docs/**"
+        ],
+        "categories": {
+          "api": [
+            "src/**/*.controller.ts",
+            "src/**/*.dto.ts",
+            "src/**/*.error-statuses.ts"
+          ],
+          "architecture": [
+            "src/*/*/*.module.ts",
+            "src/*/*/index.ts",
+            "src/app/**"
+          ],
+          "config": [
+            ".env.example",
+            "src/shared/configs/**",
+            "compose.yaml",
+            "docker/**"
+          ],
+          "data": [
+            "prisma/schema/**",
+            "prisma/migrations/**"
+          ],
+          "rules": [
+            ".claude/rules/**",
+            "AGENTS.md",
+            "CLAUDE.md",
+            ".claude/settings.json"
+          ]
+        }
+      }
+    }
+  ],
+  "files": {
+    ".claude/kit/checks.mjs": {
+      "class": "managed",
+      "source": "base/kit/checks.mjs",
+      "hash": "sha256:9732f543d25b388ed4a8c6138d47f9f655fe9d897aa7ff1e6ec357c0e79f32d1"
+    },
+    ".claude/kit/checks/nestjs.mjs": {
+      "class": "managed",
+      "source": "stacks/nestjs/kit/checks/nestjs.mjs",
+      "hash": "sha256:6e83608f97cc4e800ee1a090f8ebd9634751e66bdccacf0ae861fb818ed3e44c"
+    },
+    ".claude/kit/checks/prisma-postgres.mjs": {
+      "class": "managed",
+      "source": "addons/prisma-postgres/kit/checks/prisma-postgres.mjs",
+      "hash": "sha256:c37637c395a07672b67e69e046640333e09c8d4dcf0ac7f950e376dc6ae938e2"
+    },
+    ".claude/kit/docs-check.mjs": {
+      "class": "managed",
+      "source": "base/kit/docs-check.mjs",
+      "hash": "sha256:70bc2ff05f4bc31f88844686420f19bc4f1c0a3d35b24d4322e4357ed122c63e"
+    },
+    ".claude/kit/integrity.mjs": {
+      "class": "managed",
+      "source": "base/kit/integrity.mjs",
+      "hash": "sha256:3ab17607ff0bf721a377bd35e2f4faa32b888fbb15e0518bbf573619a7d507b4"
+    },
+    ".claude/kit/openapi-contract.d.mts": {
+      "class": "managed",
+      "source": "stacks/nestjs/kit/openapi-contract.d.mts",
+      "hash": "sha256:e13a0ae1eac96c4e92e3ebffae1fca2dddf7d64561305a8bc131d1d02bf8fdc4"
+    },
+    ".claude/kit/openapi-contract.mjs": {
+      "class": "managed",
+      "source": "stacks/nestjs/kit/openapi-contract.mjs",
+      "hash": "sha256:29c1d4acd642d14ffa1a9789d5b190b0aef903a2fdde1620d307a365cbaf4fd8"
+    },
+    ".claude/kit/oxlint-plugin.mjs": {
+      "class": "managed",
+      "source": "stacks/nestjs/kit/oxlint-plugin.mjs",
+      "hash": "sha256:88a9647c5cec4164cd691470eadeec9e628346bf968d44b8ba1deca30f5383a8"
+    },
+    ".claude/rules/kit/base/dependencies.md": {
+      "class": "managed",
+      "source": "base/rules/dependencies.md",
+      "hash": "sha256:58e58bde4d1f767523eb3aea64943d36348a6ad575c2579d5ecb98c8933c3472"
+    },
+    ".claude/rules/kit/base/documentation.md": {
+      "class": "managed",
+      "source": "base/rules/documentation.md",
+      "hash": "sha256:45ff8e59a9e132df45a38244b1954e4f011039be2a8d8ee3736a398c9fc66ac1"
+    },
+    ".claude/rules/kit/base/secrets.md": {
+      "class": "managed",
+      "source": "base/rules/secrets.md",
+      "hash": "sha256:0ed78b32dea74829a7858e5416e8196f19044f0e6d1a3e155487f656ce94c989"
+    },
+    ".claude/rules/kit/base/testing.md": {
+      "class": "managed",
+      "source": "base/rules/testing.md",
+      "hash": "sha256:2789efe260022239f87fd8343569c83022cd7fd660cb476fbdb0106e1d5bbd6c"
+    },
+    ".claude/rules/kit/base/workflow.md": {
+      "class": "managed",
+      "source": "base/rules/workflow.md",
+      "hash": "sha256:3577bda6c72e4449e12dcee2952cd293ed5af14295a97b5c95690f4c10c17bc6"
+    },
+    ".claude/rules/kit/nestjs/api.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/api.md",
+      "hash": "sha256:daa119eec4f9e169f52bf2e61f9f5b840a6b7658143df56fbaa2b0b1927b3bd6"
+    },
+    ".claude/rules/kit/nestjs/app-shared.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/app-shared.md",
+      "hash": "sha256:8fc3a89818c6cef17d48d8592c3b5065e37437a70ee35220320b0505e5dcd516"
+    },
+    ".claude/rules/kit/nestjs/code-style.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/code-style.md",
+      "hash": "sha256:642acf9d03bb3e933bf13b890c1573f4400a2eba746b5bbf729422e0b92aedb2"
+    },
+    ".claude/rules/kit/nestjs/config.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/config.md",
+      "hash": "sha256:6f0ecb3b816f2f48201b1d31380cebb60d176a8f2bf338dfe4199c642ed677b3"
+    },
+    ".claude/rules/kit/nestjs/errors.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/errors.md",
+      "hash": "sha256:b8e40823e8f38fcb0e180b3c05a5dd6730084f272842c6deae0778fc6c75641c"
+    },
+    ".claude/rules/kit/nestjs/layers.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/layers.md",
+      "hash": "sha256:6e2041eaf6fc64c2371f25475ffa20483babaecec2c1daa5901d154487f6814a"
+    },
+    ".claude/rules/kit/nestjs/logging.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/logging.md",
+      "hash": "sha256:d3697d521b8653ec4632fe5b6c8f7d59a0870ebf3b644735c91796d93150d9a1"
+    },
+    ".claude/rules/kit/nestjs/modules.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/modules.md",
+      "hash": "sha256:a318965217a92a3c7b7772589355d082cc1c4524552c8ae12504984e74c1fee9"
+    },
+    ".claude/rules/kit/nestjs/npm.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/npm.md",
+      "hash": "sha256:d52e6b3f11124c75a641280bf22b6e16d79bd9de4bbad37949c9273fb5dc4cf3"
+    },
+    ".claude/rules/kit/nestjs/ports.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/ports.md",
+      "hash": "sha256:a9b0c33de5d989ec25e0944c19c52ea30476af84f4aa63f8cd9b3af559ffface"
+    },
+    ".claude/rules/kit/nestjs/roles.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/roles.md",
+      "hash": "sha256:ce9a712b010224ba03a19744e19fc050a2a57ef7caf023f962e95b029ef7bdb9"
+    },
+    ".claude/rules/kit/nestjs/seeds.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/seeds.md",
+      "hash": "sha256:3aca2482d61bbae1e18d24e6468575dcfb712034bc20969953f4e7c44805d6c0"
+    },
+    ".claude/rules/kit/nestjs/testing.md": {
+      "class": "managed",
+      "source": "stacks/nestjs/rules/testing.md",
+      "hash": "sha256:b24bce236ff751694eac1f02e0d0f1eaf3e41cef0182fe7bab5310f4a7ed9837"
+    },
+    ".claude/rules/kit/prisma-postgres/migrations.md": {
+      "class": "managed",
+      "source": "addons/prisma-postgres/rules/migrations.md",
+      "hash": "sha256:3a63234e4deead2016217738514902e2f2dc808f6da390ae875d64366948c78d"
+    },
+    ".claude/rules/kit/prisma-postgres/persistence.md": {
+      "class": "managed",
+      "source": "addons/prisma-postgres/rules/persistence.md",
+      "hash": "sha256:71f4acce084c0f20aa90e8b6b669b7b6c8d7887ee885dfcf539b0cef280c70fb"
+    },
+    ".claude/rules/kit/prisma-postgres/schema.md": {
+      "class": "managed",
+      "source": "addons/prisma-postgres/rules/schema.md",
+      "hash": "sha256:e128e604381e13c4f2415fc0c68ea7fdc60d905e6c5d4998347d84505732210b"
+    },
+    ".claude/rules/kit/prisma-postgres/testing.md": {
+      "class": "managed",
+      "source": "addons/prisma-postgres/rules/testing.md",
+      "hash": "sha256:dfd2e4c5ea0463e59a53c6bb9718c5eda879aa61fd0ec3b0365f8e27bd8cb47a"
+    },
+    ".claude/rules/kit/prisma-postgres/transactions.md": {
+      "class": "managed",
+      "source": "addons/prisma-postgres/rules/transactions.md",
+      "hash": "sha256:24a2e28ded758be4d25d3aaa8662b6dfbfbd60c0728964f4d89f7604ac08dd29"
+    },
+    ".claude/settings.json": {
+      "class": "json",
+      "applied": {
+        "permissions": {
+          "deny": [
+            "Edit(.claude/rules/kit/**)",
+            "Edit(.claude/kit/**)",
+            "Edit(.claude/kit.json)",
+            "Read(.env)",
+            "Read(.env.local)",
+            "Read(.env.*.local)",
+            "Read(.env.production)",
+            "Bash(git push --force:*)",
+            "Bash(git push -f:*)",
+            "Edit(src/generated/**)",
+            "Bash(npm audit fix --force:*)"
+          ],
+          "allow": [
+            "Bash(npm run format)",
+            "Bash(npm run format:check)",
+            "Bash(npm run lint)",
+            "Bash(npm run typecheck)",
+            "Bash(node .claude/kit/checks.mjs)",
+            "Bash(npm test)",
+            "Bash(npm run test:e2e)"
+          ]
+        },
+        "hooks": {
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "node \"$CLAUDE_PROJECT_DIR/.claude/kit/docs-check.mjs\" --hook"
+                }
+              ]
+            }
+          ]
+        },
+        "extraKnownMarketplaces": {
+          "claude-kit": {
+            "source": {
+              "source": "github",
+              "repo": "coldmelnyk/claude-kit"
+            }
+          }
+        },
+        "enabledPlugins": {
+          "kit@claude-kit": true
+        }
+      }
+    },
+    ".editorconfig": {
+      "class": "seeded",
+      "source": "base/editorconfig"
+    },
+    ".env.example": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/env.example"
+    },
+    ".github/pull_request_template.md": {
+      "class": "blocks",
+      "blocks": {
+        "ci-github/docs": "sha256:42c9de2e2cd088db30dfae5bbfd899776dd79e959016c6e3cfee1e046981e814",
+        "ci-github/done": "sha256:1824c182afcda153bb96ff6d6f9aeb1aa0061f98625b917b8f95f0f2916b5871",
+        "ci-github/not-checked": "sha256:216a3c898ea5504d2f87f93816d53207c4c58f2b8e499c06d300edfbf022eef6",
+        "ci-github/summary": "sha256:2d9e4f2936b34cf5d38f462de0c08b4fd4191c1ac39fa0c316ca12548c0710c0"
+      }
+    },
+    ".github/workflows/ci.yml": {
+      "class": "seeded",
+      "source": "stacks/nestjs/ci/ci.yml"
+    },
+    ".github/workflows/kit-checks.yml": {
+      "class": "managed",
+      "source": "addons/ci-github/workflows/kit-checks.yml",
+      "hash": "sha256:8d555c3d17d2fec9cafc08ae697b617c9ffde458e8764e92793f663e825a4614"
+    },
+    ".github/workflows/kit-prisma.yml": {
+      "class": "managed",
+      "source": "addons/prisma-postgres/ci/kit-prisma.yml",
+      "hash": "sha256:a715aa7bb17c31e4afd69ec225090885539aded9be55962a63ff57a5f78714aa"
+    },
+    ".github/workflows/release-please.yml": {
+      "class": "seeded",
+      "source": "addons/ci-github/release/release-please.yml"
+    },
+    ".oxlintrc.json": {
+      "class": "json",
+      "applied": {
+        "jsPlugins": [
+          "./.claude/kit/oxlint-plugin.mjs"
+        ],
+        "plugins": [
+          "typescript",
+          "unicorn",
+          "oxc",
+          "import"
+        ],
+        "options": {
+          "typeAware": true
+        },
+        "ignorePatterns": [
+          ".claude/**",
+          "dist/**",
+          "src/generated/**"
+        ],
+        "rules": {
+          "import/no-cycle": "error",
+          "func-style": [
+            "error",
+            "expression"
+          ],
+          "prefer-arrow-callback": "error",
+          "typescript/explicit-module-boundary-types": "error",
+          "typescript/no-explicit-any": "error",
+          "typescript/no-non-null-assertion": "error",
+          "typescript/strict-boolean-expressions": [
+            "error",
+            {
+              "allowString": false,
+              "allowNumber": false,
+              "allowNullableObject": false
+            }
+          ],
+          "typescript/no-floating-promises": "error",
+          "typescript/consistent-type-definitions": [
+            "error",
+            "type"
+          ],
+          "import/no-default-export": "error",
+          "typescript/ban-ts-comment": [
+            "error",
+            {
+              "ts-expect-error": true,
+              "ts-ignore": true,
+              "ts-nocheck": true
+            }
+          ],
+          "no-warning-comments": [
+            "error",
+            {
+              "terms": [
+                "todo",
+                "fixme",
+                "eslint-disable",
+                "oxlint-disable"
+              ],
+              "location": "start"
+            }
+          ],
+          "unicorn/filename-case": [
+            "error",
+            {
+              "case": "kebabCase"
+            }
+          ],
+          "kit/boundaries": [
+            "error",
+            {
+              "frameworks": [
+                "@nestjs/*",
+                "@prisma/*",
+                "prisma",
+                "typeorm",
+                "@mikro-orm/*",
+                "sequelize",
+                "mongoose",
+                "drizzle-orm",
+                "knex",
+                "kysely"
+              ]
+            }
+          ],
+          "kit/bans": [
+            "error",
+            {
+              "id": "clock",
+              "message": "текущее время — только через Clock (src/shared/clock); разбор даты из значения разрешён (roles.md)",
+              "files": [
+                "src/**"
+              ],
+              "allow": [
+                "src/shared/clock/**"
+              ],
+              "forbid": [
+                {
+                  "call": "Date.now"
+                },
+                {
+                  "new": "Date",
+                  "args": 0
+                }
+              ]
+            },
+            {
+              "id": "ids",
+              "message": "новые id — только через Ids (src/shared/ids) (roles.md)",
+              "files": [
+                "src/**"
+              ],
+              "allow": [
+                "src/shared/ids/**"
+              ],
+              "forbid": [
+                {
+                  "call": "randomUUID"
+                },
+                {
+                  "import": "uuid"
+                },
+                {
+                  "import": "nanoid"
+                }
+              ]
+            },
+            {
+              "id": "random",
+              "message": "случайное значение — через внешний порт модуля, реализация в infrastructure/ (roles.md)",
+              "files": [
+                "src/**"
+              ],
+              "allow": [
+                "src/*/*/infrastructure/**"
+              ],
+              "forbid": [
+                {
+                  "call": "Math.random"
+                }
+              ]
+            },
+            {
+              "id": "random-bytes",
+              "message": "генератор случайных байт — только в реализации порта в infrastructure/ (roles.md)",
+              "files": [
+                "src/*/*/domain/**",
+                "src/*/*/application/**"
+              ],
+              "forbid": [
+                {
+                  "call": "randomBytes"
+                },
+                {
+                  "call": "randomInt"
+                },
+                {
+                  "call": "getRandomValues"
+                }
+              ]
+            },
+            {
+              "id": "event-log",
+              "message": "журнал — только через EventLogger (src/shared/logging); библиотека журнала — в его реализации и точках входа (logging.md)",
+              "files": [
+                "src/**"
+              ],
+              "allow": [
+                "src/shared/logging/**",
+                "src/main.ts",
+                "src/seed.ts"
+              ],
+              "forbid": [
+                {
+                  "global": "console"
+                },
+                {
+                  "import": "@nestjs/common",
+                  "names": [
+                    "Logger",
+                    "ConsoleLogger"
+                  ]
+                },
+                {
+                  "import": "pino"
+                },
+                {
+                  "import": "nestjs-pino"
+                }
+              ]
+            },
+            {
+              "id": "config",
+              "message": "переменные окружения — только через ConfigService (src/shared/configs) (config.md)",
+              "files": [
+                "src/**"
+              ],
+              "allow": [
+                "src/shared/configs/**"
+              ],
+              "forbid": [
+                {
+                  "member": "process.env"
+                }
+              ]
+            },
+            {
+              "id": "http-exceptions",
+              "message": "application/ и infrastructure/ бросают доменные ошибки, статус назначает таблица в presentation/ (errors.md)",
+              "files": [
+                "src/*/*/application/**",
+                "src/*/*/infrastructure/**"
+              ],
+              "forbid": [
+                {
+                  "import": "@nestjs/common",
+                  "namePattern": "Exception$"
+                }
+              ]
+            },
+            {
+              "id": "response-body",
+              "message": "тело ответа в e2e — только через responseBody (test/utils) (testing.md)",
+              "files": [
+                "test/e2e/**"
+              ],
+              "forbid": [
+                {
+                  "property": "body"
+                }
+              ]
+            },
+            {
+              "id": "enum",
+              "message": "enum TypeScript не используется: значения из базы — enum схемы и union в domain/, остальное — массив as const и union из него (code-style.md)",
+              "files": [
+                "src/**",
+                "test/**"
+              ],
+              "forbid": [
+                {
+                  "node": "TSEnumDeclaration"
+                }
+              ]
+            },
+            {
+              "id": "transactions",
+              "message": "граница транзакции — только через Transactions (src/shared/db) (transactions.md)",
+              "files": [
+                "src/**"
+              ],
+              "allow": [
+                "src/shared/db/**"
+              ],
+              "forbid": [
+                {
+                  "property": "$transaction"
+                }
+              ]
+            },
+            {
+              "id": "db",
+              "message": "клиент базы — только DbService (src/shared/db) (persistence.md)",
+              "files": [
+                "src/**"
+              ],
+              "allow": [
+                "src/shared/db/**"
+              ],
+              "forbid": [
+                {
+                  "new": "PrismaClient"
+                }
+              ]
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "files": [
+              "**/*.log-events.ts"
+            ],
+            "rules": {
+              "typescript/consistent-type-definitions": "off"
+            }
+          },
+          {
+            "files": [
+              "*.config.*",
+              "**/*.config.*",
+              "test/**/*setup*.ts"
+            ],
+            "rules": {
+              "import/no-default-export": "off"
+            }
+          },
+          {
+            "files": [
+              "test/**"
+            ],
+            "rules": {
+              "no-console": "error"
+            }
+          }
+        ]
+      }
+    },
+    ".prettierrc": {
+      "class": "json",
+      "applied": {
+        "useTabs": true,
+        "tabWidth": 4
+      }
+    },
+    ".release-please-manifest.json": {
+      "class": "seeded",
+      "source": "addons/ci-github/release/release-please-manifest.json"
+    },
+    "AGENTS.md": {
+      "class": "blocks",
+      "blocks": {
+        "base/ask-first": "sha256:330fb5fc6d2929c023039f9e2f7ddc38e07bc1c1853fd615f8f220f78ecc0b22",
+        "base/branches": "sha256:342c3c025c28812bb45897b9bd7423227dde7b1509692eb51b4460ca3722f798",
+        "base/where-truth": "sha256:52f7ba65c867750d8dd8b1bb92b17f4b4402299a205b3c9a5a091359f8f978e5",
+        "nestjs/always": "sha256:3f161017754792c4ffcbde2073c4309eae1fe495b6a5cb9b6624b427d6bf1c22",
+        "nestjs/done": "sha256:4d10bfff7626ab9b70bd957ba163fca36bd3c8bebce81a5495fe082a5e46532f",
+        "nestjs/map": "sha256:482dd94e5b76b34a6b926fa8b16babdc4579eac086949fa64e714ab3fdedab77",
+        "nestjs/read-first": "sha256:d6d50d31fd0434175bef4596a8f47fddc110ac9a11a88ca18aa9e79a4ece76ed"
+      }
+    },
+    "CLAUDE.md": {
+      "class": "blocks",
+      "blocks": {
+        "base/agents-import": "sha256:4d647a263622ba09d5ce9328eac4d2d764ec149754f3c5ff17a6a9f214c90bfe"
+      }
+    },
+    "compose.yaml": {
+      "class": "seeded",
+      "source": "addons/docker-compose/compose.yaml"
+    },
+    "docker/postgres/init.sql": {
+      "class": "seeded",
+      "source": "addons/docker-compose/postgres-init.sql"
+    },
+    "docs/README.md": {
+      "class": "seeded",
+      "source": "base/docs/README.md"
+    },
+    "docs/architecture.md": {
+      "class": "seeded",
+      "source": "base/docs/architecture.md"
+    },
+    "docs/decisions.md": {
+      "class": "seeded",
+      "source": "base/docs/decisions.md"
+    },
+    "docs/glossary.md": {
+      "class": "seeded",
+      "source": "base/docs/glossary.md"
+    },
+    "docs/tasks/_template.md": {
+      "class": "seeded",
+      "source": "base/docs/tasks/_template.md"
+    },
+    "knip.json": {
+      "class": "json",
+      "applied": {
+        "entry": [
+          "src/main.ts",
+          "src/seed.ts"
+        ],
+        "ignore": [
+          ".claude/**",
+          "src/generated/**"
+        ],
+        "ignoreDependencies": [
+          "oxc-parser",
+          "@prisma/client"
+        ]
+      }
+    },
+    "prisma.config.ts": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/prisma.config.ts"
+    },
+    "prisma/migrations/migration_lock.toml": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/migration_lock.toml"
+    },
+    "prisma/schema/main.prisma": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/main.prisma"
+    },
+    "release-please-config.json": {
+      "class": "seeded",
+      "source": "addons/ci-github/release/release-please-config.json"
+    },
+    "src/app/app.module.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/app.module.ts"
+    },
+    "src/app/error-statuses.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/error-statuses.ts"
+    },
+    "src/app/openapi.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/openapi.ts"
+    },
+    "src/app/seeds.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/seeds.ts"
+    },
+    "src/main.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/main.ts"
+    },
+    "src/seed.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/seed.ts"
+    },
+    "src/shared/clock/clock.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/clock.ts"
+    },
+    "src/shared/configs/config.service.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/config.service.ts"
+    },
+    "src/shared/configs/env.schema.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/env.schema.ts"
+    },
+    "src/shared/db/db.service.ts": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/db.service.ts"
+    },
+    "src/shared/db/transactions.ts": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/transactions.ts"
+    },
+    "src/shared/db/unique-violation.ts": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/unique-violation.ts"
+    },
+    "src/shared/http/domain-error.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/domain-error.ts"
+    },
+    "src/shared/http/error-filter.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/error-filter.ts"
+    },
+    "src/shared/http/error-response.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/error-response.ts"
+    },
+    "src/shared/ids/ids.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/ids.ts"
+    },
+    "src/shared/logging/event-logger.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/event-logger.ts"
+    },
+    "src/shared/seeding/dev-seed.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/dev-seed.ts"
+    },
+    "src/shared/shared.module.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/shared.module.ts"
+    },
+    "test/e2e/errors/error-filter.e2e-spec.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/error-filter.e2e-spec.ts"
+    },
+    "test/e2e/openapi/openapi.e2e-spec.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/openapi.e2e-spec.ts"
+    },
+    "test/setup/global-setup.ts": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/global-setup.ts"
+    },
+    "test/unit/shared/roles.spec.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/roles.spec.ts"
+    },
+    "test/utils/clean-database.ts": {
+      "class": "seeded",
+      "source": "addons/prisma-postgres/code/clean-database.ts"
+    },
+    "test/utils/response-body.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/response-body.ts"
+    },
+    "test/utils/use-test-app.ts": {
+      "class": "seeded",
+      "source": "stacks/nestjs/code/use-test-app.ts"
+    }
+  }
+}
