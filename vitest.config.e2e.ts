@@ -17,7 +17,12 @@ const CONFIG = defineConfig({
 		include: ['test/e2e/**/*.e2e-spec.ts'],
 		globalSetup: ['test/setup/global-setup.ts'],
 		fileParallelism: false,
-		env: { PORT: '3999' },
+		env: {
+			PORT: '3999',
+			ADMIN_API_KEY: 'e2e-secret-not-a-real-key-000000000000',
+			CORS_ALLOWED_ORIGINS:
+				'https://site.example.com,http://localhost:4321',
+		},
 	},
 });
 
